@@ -60,3 +60,85 @@ def validate_ingredient_list(raw: list) -> list[dict]:
             except: w = 100
             clean.append({"name": r["name"], "weight_g": max(5.0, min(1000.0, w))})
     return clean
+
+
+def validate_workout_plan(raw: dict) -> tuple[bool, dict, list]:
+    """Validate and sanitize an AI-generated workout plan."""
+    errors = []
+    if not isinstance(raw, dict):
+        return False, {}, ["Root is not a dictionary"]
+
+    # Ensure required top-level fields
+    raw.setdefault("split_type", "Custom Split")
+    raw.setdefault("safety_overview", "No specific injury accommodations needed.")
+
+    workouts = raw.get("workouts", [])
+    if not isinstance(workouts, list) or len(workouts) == 0:
+        return False, {}, ["No workouts found in response"]
+
+    clean_workouts = []
+    for w in workouts:
+        if not isinstance(w, dict):
+            continue
+        w.setdefault("day_name", "Training Day")
+        w.setdefault("focus_area", "General")
+
+        exercises = w.get("exercises", [])
+        if not isinstance(exercises, list):
+            exercises = []
+
+        clean_exercises = []
+        for ex in exercises:
+            if not isinstance(ex, dict) or not ex.get("name"):
+                continue
+            # Sanitize sets
+            try:
+                ex["sets"] = int(ex.get("sets", 3))
+            except (ValueError, TypeError):
+                ex["sets"] = 3
+            ex["sets"] = max(1, min(10, ex["sets"]))
+            # Sanitize reps/rest
+            ex.setdefault("reps", "8-12")
+            ex.setdefault("rest_time", "60s")
+            # injury_sub_notes can be null/None
+            if "injury_sub_notes" not in ex:
+                ex["injury_sub_notes"] = None
+            clean_exercises.append(ex)
+
+        w["exercises"] = clean_exercises
+        if clean_exercises:
+            clean_workouts.append(w)
+
+    if not clean_workouts:
+        errors.append("No valid workout days with exercises found")
+        return False, {}, errors
+
+    raw["workouts"] = clean_workouts
+    return True, raw, errors
+
+
+def validate_recalibration(raw: dict) -> tuple[bool, dict, list]:
+    """Validate and sanitize an AI-generated recalibration response."""
+    errors = []
+    if not isinstance(raw, dict):
+        return False, {}, ["Root is not a dictionary"]
+
+    # Ensure required fields
+    changes = raw.get("detected_changes", [])
+    if not isinstance(changes, list):
+        changes = []
+    raw["detected_changes"] = [str(c) for c in changes]
+
+    if not isinstance(raw.get("trigger_workout_rebuild"), bool):
+        raw["trigger_workout_rebuild"] = False
+
+    if not isinstance(raw.get("trigger_diet_rebuild"), bool):
+        raw["trigger_diet_rebuild"] = False
+
+    raw.setdefault("system_recalculation_notes", "No significant changes detected.")
+    raw.setdefault("user_notification_message", "Your profile has been updated!")
+
+    if not raw["detected_changes"]:
+        errors.append("No changes detected by the AI")
+
+    return True, raw, errors

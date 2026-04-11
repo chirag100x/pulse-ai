@@ -131,3 +131,56 @@ class HealthResponse(BaseModel):
     status: str
     checks: dict
     all_ok: bool
+
+
+# ── AI Workout Generation Schemas ──────────────────────────────
+
+class GenerateWorkoutRequest(BaseModel):
+    days_per_week: int = 5
+    location: str = "gym"           # "gym" or "home"
+    fitness_level: str = "intermediate"  # "beginner", "intermediate", "advanced"
+    injuries: Optional[str] = ""
+
+class AIWorkoutExercise(BaseModel):
+    name: str
+    sets: int
+    reps: str
+    rest_time: str
+    injury_sub_notes: Optional[str] = None
+
+class AIWorkoutDay(BaseModel):
+    day_name: str
+    focus_area: str
+    exercises: list[AIWorkoutExercise]
+
+class AIWorkoutPlanResponse(BaseModel):
+    split_type: str
+    safety_overview: str
+    workouts: list[AIWorkoutDay]
+
+
+# ── Re-calibration Engine Schemas ──────────────────────────────
+
+class UpdateProfileRequest(BaseModel):
+    name: Optional[str] = None
+    dob: Optional[str] = None
+    gender: Optional[str] = None
+    height_cm: Optional[float] = None
+    weight_kg: Optional[float] = None
+    body_type: Optional[str] = None
+    goal: Optional[str] = None
+    diet: Optional[str] = None
+    allergies: Optional[str] = None
+    workout_loc: Optional[str] = None
+    level: Optional[str] = None
+    days_per_week: Optional[int] = None
+    session_min: Optional[int] = None
+    injuries: Optional[str] = None
+
+class RecalibrationResponse(BaseModel):
+    detected_changes: list[str]
+    trigger_workout_rebuild: bool
+    trigger_diet_rebuild: bool
+    system_recalculation_notes: str
+    user_notification_message: str
+

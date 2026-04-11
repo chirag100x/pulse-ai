@@ -138,3 +138,44 @@ export interface AnalysisResult {
     goal_comparison: string;
     processing_time_ms: number;
 }
+
+
+// ── AI Workout Generation Types ──────────────────────────────
+
+export interface GenerateWorkoutRequest {
+    days_per_week: number;
+    location: "gym" | "home";
+    fitness_level: "beginner" | "novice" | "intermediate" | "advanced";
+    injuries?: string;
+}
+
+export interface AIWorkoutExercise {
+    name: string;
+    sets: number;
+    reps: string;
+    rest_time: string;
+    injury_sub_notes: string | null;
+}
+
+export interface AIWorkoutDay {
+    day_name: string;
+    focus_area: string;
+    exercises: AIWorkoutExercise[];
+}
+
+export interface AIWorkoutPlan {
+    split_type: string;
+    safety_overview: string;
+    workouts: AIWorkoutDay[];
+}
+
+// ── Re-calibration Engine Types ──────────────────────────────
+
+export interface RecalibrationResponse {
+    detected_changes: string[];
+    trigger_workout_rebuild: boolean;
+    trigger_diet_rebuild: boolean;
+    system_recalculation_notes: string;
+    user_notification_message: string;
+}
+
