@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useUserStore } from "../../store/userStore";
 import { getDailyProgress, resetDailyLog } from "../../lib/api";
 import FridgeScanner from "../../components/dashboard/FridgeScanner";
+import LiveFormAnalyzer from "../../components/dashboard/LiveFormAnalyzer";
 
 const G = {
   green: "#B8FF57",
@@ -197,6 +198,7 @@ export default function Dashboard() {
           <p style={{ fontSize: 11, color: G.ts, textTransform: "uppercase", letterSpacing: ".08em", marginBottom: 7 }}>Pre-workout Nutrition</p>
           <p style={{ fontSize: 13, lineHeight: 1.6 }}>{W?.pre_workout_tip}</p>
         </div>
+        <LiveFormAnalyzer />
       </div>
     );
   };
