@@ -1,0 +1,185 @@
+{
+  "chicken breast": {
+    "calories": 165, "protein": 31.0, "carbs": 0.0,
+    "fat": 3.6, "fiber": 0.0, "sugar": 0.0,
+    "aliases": ["grilled chicken", "chicken", "boneless chicken",
+      "chicken fillet", "cooked chicken", "boiled chicken",
+      "roasted chicken", "baked chicken"]
+  },
+  "egg": {
+    "calories": 155, "protein": 13.0, "carbs": 1.1,
+    "fat": 11.0, "fiber": 0.0, "sugar": 1.1,
+    "aliases": ["eggs", "whole egg", "boiled egg", "fried egg",
+      "scrambled egg", "poached egg", "hard boiled egg"]
+  },
+  "white rice": {
+    "calories": 130, "protein": 2.7, "carbs": 28.2,
+    "fat": 0.3, "fiber": 0.4, "sugar": 0.1,
+    "aliases": ["rice", "steamed rice", "boiled rice",
+      "plain rice", "jasmine rice", "cooked rice", "basmati rice"]
+  },
+  "brown rice": {
+    "calories": 112, "protein": 2.6, "carbs": 23.5,
+    "fat": 0.9, "fiber": 1.8, "sugar": 0.4,
+    "aliases": ["whole grain rice", "brown basmati", "wild rice"]
+  },
+  "spinach": {
+    "calories": 23, "protein": 2.9, "carbs": 3.6,
+    "fat": 0.4, "fiber": 2.2, "sugar": 0.4,
+    "aliases": ["palak", "baby spinach", "cooked spinach",
+      "fresh spinach", "wilted spinach"]
+  },
+  "greek yogurt": {
+    "calories": 59, "protein": 10.0, "carbs": 3.6,
+    "fat": 0.4, "fiber": 0.0, "sugar": 3.2,
+    "aliases": ["plain yogurt", "curd", "dahi", "hung curd",
+      "yoghurt", "low fat yogurt", "yogurt"]
+  },
+  "oats": {
+    "calories": 389, "protein": 17.0, "carbs": 66.0,
+    "fat": 7.0, "fiber": 10.6, "sugar": 1.0,
+    "aliases": ["oatmeal", "rolled oats", "porridge",
+      "overnight oats", "quick oats", "steel cut oats"]
+  },
+  "banana": {
+    "calories": 89, "protein": 1.1, "carbs": 23.0,
+    "fat": 0.3, "fiber": 2.6, "sugar": 12.2,
+    "aliases": ["ripe banana", "yellow banana", "bananas"]
+  },
+  "almonds": {
+    "calories": 579, "protein": 21.0, "carbs": 22.0,
+    "fat": 49.9, "fiber": 12.5, "sugar": 4.4,
+    "aliases": ["almond", "raw almonds", "roasted almonds",
+      "salted almonds", "almond nuts"]
+  },
+  "milk": {
+    "calories": 61, "protein": 3.2, "carbs": 4.8,
+    "fat": 3.3, "fiber": 0.0, "sugar": 5.0,
+    "aliases": ["whole milk", "cow milk", "dairy milk",
+      "full fat milk", "2% milk", "skimmed milk"]
+  },
+  "tomato": {
+    "calories": 18, "protein": 0.9, "carbs": 3.9,
+    "fat": 0.2, "fiber": 1.2, "sugar": 2.6,
+    "aliases": ["tomatoes", "cherry tomato", "roma tomato",
+      "fresh tomato", "sliced tomato"]
+  },
+  "olive oil": {
+    "calories": 884, "protein": 0.0, "carbs": 0.0,
+    "fat": 100.0, "fiber": 0.0, "sugar": 0.0,
+    "aliases": ["extra virgin olive oil", "cooking oil",
+      "evoo", "oil", "vegetable oil"]
+  },
+  "broccoli": {
+    "calories": 34, "protein": 2.8, "carbs": 7.0,
+    "fat": 0.4, "fiber": 2.6, "sugar": 1.7,
+    "aliases": ["steamed broccoli", "broccoli florets",
+      "cooked broccoli", "raw broccoli"]
+  },
+  "salmon": {
+    "calories": 208, "protein": 20.0, "carbs": 0.0,
+    "fat": 13.0, "fiber": 0.0, "sugar": 0.0,
+    "aliases": ["grilled salmon", "baked salmon",
+      "salmon fillet", "atlantic salmon", "smoked salmon"]
+  },
+  "sweet potato": {
+    "calories": 86, "protein": 1.6, "carbs": 20.1,
+    "fat": 0.1, "fiber": 3.0, "sugar": 4.2,
+    "aliases": ["yam", "baked sweet potato",
+      "roasted sweet potato", "sweet potatoes"]
+  },
+  "paneer": {
+    "calories": 265, "protein": 18.3, "carbs": 1.2,
+    "fat": 20.8, "fiber": 0.0, "sugar": 1.2,
+    "aliases": ["cottage cheese", "indian cottage cheese",
+      "fresh paneer", "homemade paneer"]
+  },
+  "dal": {
+    "calories": 116, "protein": 9.0, "carbs": 20.0,
+    "fat": 0.4, "fiber": 8.0, "sugar": 1.8,
+    "aliases": ["lentils", "lentil soup", "masoor dal",
+      "toor dal", "moong dal", "chana dal", "red lentils"]
+  },
+  "roti": {
+    "calories": 297, "protein": 8.5, "carbs": 53.4,
+    "fat": 5.6, "fiber": 4.0, "sugar": 0.6,
+    "aliases": ["chapati", "wheat roti", "whole wheat roti",
+      "phulka", "flatbread", "chapatti"]
+  },
+  "peanut butter": {
+    "calories": 588, "protein": 25.0, "carbs": 20.0,
+    "fat": 50.0, "fiber": 6.0, "sugar": 9.0,
+    "aliases": ["peanut butter", "pb", "groundnut butter"]
+  },
+  "apple": {
+    "calories": 52, "protein": 0.3, "carbs": 14.0,
+    "fat": 0.2, "fiber": 2.4, "sugar": 10.4,
+    "aliases": ["red apple", "green apple", "gala apple",
+      "apples", "fuji apple"]
+  },
+  "tofu": {
+    "calories": 76, "protein": 8.0, "carbs": 1.9,
+    "fat": 4.8, "fiber": 0.3, "sugar": 0.7,
+    "aliases": ["firm tofu", "silken tofu", "bean curd",
+      "soybean curd", "soft tofu"]
+  },
+  "avocado": {
+    "calories": 160, "protein": 2.0, "carbs": 9.0,
+    "fat": 15.0, "fiber": 7.0, "sugar": 0.7,
+    "aliases": ["avocados", "hass avocado", "ripe avocado"]
+  },
+  "pasta": {
+    "calories": 131, "protein": 5.0, "carbs": 25.0,
+    "fat": 1.1, "fiber": 1.8, "sugar": 0.6,
+    "aliases": ["spaghetti", "penne", "macaroni",
+      "cooked pasta", "noodles", "fettuccine", "linguine"]
+  },
+  "beef": {
+    "calories": 250, "protein": 26.0, "carbs": 0.0,
+    "fat": 15.0, "fiber": 0.0, "sugar": 0.0,
+    "aliases": ["ground beef", "minced beef", "beef mince",
+      "steak", "beef steak", "grilled beef", "lean beef"]
+  },
+  "tuna": {
+    "calories": 144, "protein": 30.0, "carbs": 0.0,
+    "fat": 2.5, "fiber": 0.0, "sugar": 0.0,
+    "aliases": ["canned tuna", "tuna fish", "tuna in water",
+      "skipjack tuna", "yellowfin tuna"]
+  },
+  "chickpeas": {
+    "calories": 164, "protein": 8.9, "carbs": 27.0,
+    "fat": 2.6, "fiber": 7.6, "sugar": 4.8,
+    "aliases": ["garbanzo beans", "chana", "chole",
+      "cooked chickpeas", "kabuli chana"]
+  },
+  "quinoa": {
+    "calories": 120, "protein": 4.4, "carbs": 21.3,
+    "fat": 1.9, "fiber": 2.8, "sugar": 0.9,
+    "aliases": ["cooked quinoa", "quinoa grain",
+      "white quinoa", "red quinoa"]
+  },
+  "cheddar cheese": {
+    "calories": 402, "protein": 25.0, "carbs": 1.3,
+    "fat": 33.0, "fiber": 0.0, "sugar": 0.5,
+    "aliases": ["cheese", "cheddar", "block cheese",
+      "sliced cheese", "shredded cheese"]
+  },
+  "whole wheat bread": {
+    "calories": 247, "protein": 13.0, "carbs": 41.0,
+    "fat": 4.2, "fiber": 6.0, "sugar": 5.6,
+    "aliases": ["brown bread", "wheat bread", "multigrain bread",
+      "bread", "wholemeal bread", "sandwich bread"]
+  },
+  "potato": {
+    "calories": 77, "protein": 2.0, "carbs": 17.0,
+    "fat": 0.1, "fiber": 2.2, "sugar": 0.8,
+    "aliases": ["potatoes", "boiled potato", "baked potato",
+      "roasted potato", "mashed potato", "aloo"]
+  },
+  "butter": {
+    "calories": 717, "protein": 0.9, "carbs": 0.1,
+    "fat": 81.0, "fiber": 0.0, "sugar": 0.1,
+    "aliases": ["unsalted butter", "salted butter",
+      "dairy butter", "ghee"]
+  }
+}
