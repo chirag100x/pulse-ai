@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useUserStore } from "../../store/userStore";
 import { getDailyProgress, resetDailyLog } from "../../lib/api";
 import FridgeScanner from "../../components/dashboard/FridgeScanner";
+import LiveFormAnalyzer from "../../components/dashboard/LiveFormAnalyzer";
 
 const G = {
   green: "#B8FF57",
