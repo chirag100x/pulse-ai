@@ -32,6 +32,8 @@ app.include_router(fridge.router, prefix="/api/v1", tags=["Fridge"])
 
 @app.on_event("startup")
 async def startup():
+    import sys
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     print("\n╔══════════════════════════════════╗")
     print("║     PulseAI Backend v1.0         ║")
     print("║  http://localhost:8000/docs      ║")
