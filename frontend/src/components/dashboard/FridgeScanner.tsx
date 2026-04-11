@@ -129,7 +129,7 @@ export default function FridgeScanner() {
 
   if (phase === "done" && result) {
     const { recipe } = result
-    const macros = recipe.estimated_macros || {}
+    const macros = recipe.estimated_macros || ({} as Partial<FridgeScanResult["recipe"]["estimated_macros"]>)
     return (
       <div>
         <div style={{ marginBottom: "1rem" }}>
