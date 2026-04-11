@@ -2,8 +2,9 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useUserStore } from "../../store/userStore";
-import { getDailyProgress, resetDailyLog } from "../../lib/api";
+import { getDailyProgress, resetDailyLog, getGamificationState, dailyCheckin } from "../../lib/api";
 import FridgeScanner from "../../components/dashboard/FridgeScanner";
+import LiveFormAnalyzer from "../../components/dashboard/LiveFormAnalyzer";
 
 const G = {
   green: "#B8FF57",
@@ -47,6 +48,10 @@ export default function Dashboard() {
   const [tab, setTab] = useState<"today" | "workout" | "fridge">("today");
 
   const [dailyProgress, setDailyProgress] = useState<any>(null);
+  const [streakData, setStreakData] = useState<any>(null);
+  const [streakOpen, setStreakOpen] = useState(false);
+  const [checkinLoading, setCheckinLoading] = useState(false);
+  const [checkinResult, setCheckinResult] = useState<string | null>(null);
 
   useEffect(() => {
     if (!profile) {
@@ -59,11 +64,37 @@ export default function Dashboard() {
         setDailyProgress(res);
       } catch {}
     };
+    const fetchStreak = async () => {
+      try {
+        const res = await getGamificationState();
+        setStreakData(res);
+      } catch {}
+    };
     fetchProgress();
+    fetchStreak();
     // In local dev, frequent fetch is fine
     const iv = setInterval(fetchProgress, 5000);
     return () => clearInterval(iv);
   }, [profile, router]);
+
+  const handleCheckin = async () => {
+    setCheckinLoading(true);
+    setCheckinResult(null);
+    try {
+      const res = await dailyCheckin();
+      if (res.already_checked_in) {
+        setCheckinResult("Already checked in today!");
+      } else {
+        setCheckinResult(`+${res.tokens_awarded} tokens! Streak: ${res.streak} 🔥`);
+      }
+      // Refresh gamification state
+      const updated = await getGamificationState();
+      setStreakData(updated);
+    } catch {
+      setCheckinResult("Check-in failed. Try again.");
+    }
+    setCheckinLoading(false);
+  };
 
   if (!profile || !targets || !workout) return null;
 
@@ -218,6 +249,12 @@ export default function Dashboard() {
         <div className="fu" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "1.4rem" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 8 }}>{LOGO}<span style={{ fontFamily: "'Syne', sans-serif", fontSize: 16, fontWeight: 800 }}>PulseAI</span></div>
           <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+            <button id="streak-btn" onClick={() => setStreakOpen(!streakOpen)}
+              style={{ background: streakData?.current_streak > 0 ? "rgba(255,155,61,.12)" : "rgba(255,255,255,.04)", border: `1px solid ${streakData?.current_streak > 0 ? "rgba(255,155,61,.3)" : "var(--border)"}`, borderRadius: 100, padding: "5px 12px", display: "flex", alignItems: "center", gap: 5, cursor: "pointer", transition: "all .2s", flexShrink: 0 }}>
+              <span style={{ fontSize: 15 }}>🔥</span>
+              <span style={{ fontSize: 13, fontWeight: 700, color: streakData?.current_streak > 0 ? G.amber : G.ts, fontFamily: "'Syne', sans-serif" }}>{streakData?.current_streak ?? 0}</span>
+            </button>
+
             <button onClick={() => router.push("/dashboard/settings")}
               style={{ background: "none", border: "1px solid var(--border)", borderRadius: "50%", width: 30, height: 30, display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", color: G.ts, transition: "all .2s", flexShrink: 0 }}>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
@@ -242,6 +279,64 @@ export default function Dashboard() {
         {tab === "workout" && renderWorkout()}
         {tab === "fridge" && renderFridge()}
       </div>
+
+      {/* ── Streak Modal (rendered at root level, above everything) ── */}
+      {streakOpen && (
+        <>
+          <div onClick={() => setStreakOpen(false)} style={{ position: "fixed", inset: 0, zIndex: 9998, background: "rgba(0,0,0,.55)", backdropFilter: "blur(4px)" }} />
+          <div style={{ position: "fixed", top: "50%", left: "50%", transform: "translate(-50%, -50%)", width: "min(320px, 90vw)", borderRadius: 20, background: "#14161C", border: "1px solid rgba(255,155,61,.25)", padding: "1.4rem", zIndex: 9999, boxShadow: "0 20px 60px rgba(0,0,0,.7)", animation: "fadeUp 0.25s ease" }}>
+
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 16 }}>
+              <span style={{ fontFamily: "'Syne', sans-serif", fontSize: 17, fontWeight: 800 }}>🔥 Streak</span>
+              <button onClick={() => setStreakOpen(false)} style={{ background: "rgba(255,255,255,.06)", border: "none", color: G.ts, cursor: "pointer", fontSize: 14, padding: "4px 8px", borderRadius: 8 }}>✕</button>
+            </div>
+
+            <div style={{ textAlign: "center", padding: "16px 0 20px", borderRadius: 14, background: "rgba(255,155,61,.06)", border: "1px solid rgba(255,155,61,.15)", marginBottom: 16 }}>
+              <div style={{ fontFamily: "'Syne', sans-serif", fontSize: 42, fontWeight: 800, color: G.amber }}>{streakData?.current_streak ?? 0}</div>
+              <div style={{ fontSize: 11, color: G.ts, textTransform: "uppercase", letterSpacing: ".1em", marginTop: 4 }}>Day Streak</div>
+            </div>
+
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 8, marginBottom: 16 }}>
+              <div style={{ textAlign: "center", padding: "10px 4px", borderRadius: 12, background: "rgba(255,255,255,.03)", border: "1px solid rgba(255,255,255,.06)" }}>
+                <div style={{ fontSize: 16, fontWeight: 700, color: G.green }}>{streakData?.current_multiplier ?? 1.0}x</div>
+                <div style={{ fontSize: 10, color: G.ts, marginTop: 3 }}>Multiplier</div>
+              </div>
+              <div style={{ textAlign: "center", padding: "10px 4px", borderRadius: 12, background: "rgba(255,255,255,.03)", border: "1px solid rgba(255,255,255,.06)" }}>
+                <div style={{ fontSize: 16, fontWeight: 700, color: G.blue }}>{streakData?.token_balance ?? 0}</div>
+                <div style={{ fontSize: 10, color: G.ts, marginTop: 3 }}>Tokens</div>
+              </div>
+              <div style={{ textAlign: "center", padding: "10px 4px", borderRadius: 12, background: "rgba(255,255,255,.03)", border: "1px solid rgba(255,255,255,.06)" }}>
+                <div style={{ fontSize: 16, fontWeight: 700, color: G.pink }}>{streakData?.streak_freeze_inventory ?? 0}</div>
+                <div style={{ fontSize: 10, color: G.ts, marginTop: 3 }}>Freezes</div>
+              </div>
+            </div>
+
+            <button id="checkin-btn" onClick={handleCheckin} disabled={checkinLoading}
+              style={{ width: "100%", padding: "12px 0", borderRadius: 100, background: G.amber, color: "#08090C", border: "none", fontSize: 14, fontWeight: 700, cursor: "pointer", transition: "opacity .2s", opacity: checkinLoading ? 0.6 : 1 }}>
+              {checkinLoading ? "Checking in..." : "⚡ Daily Check-in"}
+            </button>
+
+            {checkinResult && (
+              <div style={{ marginTop: 12, padding: "10px 14px", borderRadius: 12, background: "rgba(184,255,87,.08)", border: "1px solid rgba(184,255,87,.18)", fontSize: 13, color: G.green, textAlign: "center", fontWeight: 600 }}>
+                {checkinResult}
+              </div>
+            )}
+
+            <div style={{ marginTop: 16, padding: "12px 14px", borderRadius: 12, background: "rgba(255,255,255,.02)", border: "1px solid rgba(255,255,255,.05)" }}>
+              <div style={{ fontSize: 10, color: G.ts, textTransform: "uppercase", letterSpacing: ".08em", marginBottom: 8 }}>Multiplier Tiers</div>
+              {[
+                ["7 days", "1.5x", streakData?.current_streak >= 7],
+                ["30 days", "2.0x", streakData?.current_streak >= 30],
+              ].map(([label, mult, active], i) => (
+                <div key={i} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "5px 0" }}>
+                  <span style={{ fontSize: 12, color: active ? G.green : G.ts }}>{active ? "✓" : "○"} {label as string}</span>
+                  <span style={{ fontSize: 12, fontWeight: 700, color: active ? G.green : G.ts }}>{mult as string}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </>
+      )}
     </div>
   );
 }
