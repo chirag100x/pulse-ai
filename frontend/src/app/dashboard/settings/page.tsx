@@ -1,8 +1,9 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { useUserStore } from "../../../store/userStore";
 import { updateProfile, getProfile } from "../../../lib/api";
+import { calculateTargets } from "../../../lib/tdee";
 
 const G = {
   green: "#B8FF57",
@@ -79,6 +80,13 @@ export default function Settings() {
     }
   }, [lastRecalibration, clearRecalibration]);
 
+  // Live-preview targets based on current form state
+  // Must be above every conditional return (React hooks rule)
+  const liveTargets = useMemo(() => calculateTargets(form), [
+    form.weight_kg, form.height_cm, form.goal, form.diet,
+    form.days_per_week, form.gender, form.dob,
+  ]);
+
   if (!profile) return null;
 
   const update = (key: string, val: any) => {
@@ -129,6 +137,17 @@ export default function Settings() {
 
   const changedFields = getChangedFields();
   const hasChanges = Object.keys(changedFields).length > 0;
+
+  const savedTargets = targets as Record<string, any> | null;
+  const displayTargets = liveTargets ?? savedTargets;
+
+  // Check if macro targets differ from saved
+  const targetsChanged = liveTargets && savedTargets && (
+    liveTargets.calories !== savedTargets.calories ||
+    liveTargets.protein_g !== savedTargets.protein_g ||
+    liveTargets.carbs_g !== savedTargets.carbs_g ||
+    liveTargets.fat_g !== savedTargets.fat_g
+  );
 
   return (
     <div style={{ minHeight: "100vh", color: G.tp, fontFamily: "'DM Sans', sans-serif" }}>
@@ -184,24 +203,62 @@ export default function Settings() {
           </div>
         )}
 
-        {/* Current Stats Summary */}
-        <div className="fu1 card" style={{ marginBottom: "1.2rem", borderColor: "rgba(184,255,87,.15)", background: "rgba(184,255,87,.03)" }}>
+        {/* Current Stats Summary — live preview */}
+        <div className="fu1 card" style={{
+          marginBottom: "1.2rem",
+          borderColor: targetsChanged ? "rgba(255,155,61,.3)" : "rgba(184,255,87,.15)",
+          background: targetsChanged ? "rgba(255,155,61,.04)" : "rgba(184,255,87,.03)",
+          transition: "all .35s ease",
+        }}>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 12 }}>
-            <span style={{ fontSize: 11, color: G.ts, textTransform: "uppercase", letterSpacing: ".08em" }}>Current Targets</span>
-            <span style={{ fontSize: 11, color: G.green, fontWeight: 600 }}>{(targets as any)?.goal?.replace("_", " ") || "—"}</span>
+            <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+              <span style={{ fontSize: 11, color: G.ts, textTransform: "uppercase", letterSpacing: ".08em" }}>
+                {targetsChanged ? "Preview Targets" : "Current Targets"}
+              </span>
+              {targetsChanged && (
+                <span style={{
+                  padding: "2px 7px", borderRadius: 100, fontSize: 9, fontWeight: 700,
+                  background: "rgba(255,155,61,.12)", border: "1px solid rgba(255,155,61,.25)",
+                  color: G.amber, animation: "fadeUp .3s ease both",
+                }}>LIVE</span>
+              )}
+            </div>
+            <span style={{ fontSize: 11, color: G.green, fontWeight: 600 }}>
+              {(displayTargets as any)?.goal?.replace("_", " ") || "—"}
+            </span>
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr 1fr", gap: 6 }}>
             {[
-              [(targets as any)?.calories, "kcal", G.amber],
-              [(targets as any)?.protein_g + "g", "protein", G.green],
-              [(targets as any)?.carbs_g + "g", "carbs", G.blue],
-              [(targets as any)?.fat_g + "g", "fat", G.pink],
-            ].map(([v, l, c], i) => (
-              <div key={i} style={{ textAlign: "center" }}>
-                <div style={{ fontFamily: "'Syne', sans-serif", fontSize: 14, fontWeight: 800, color: c as string }}>{v}</div>
-                <div style={{ fontSize: 9, color: G.ts, marginTop: 2, textTransform: "uppercase", letterSpacing: ".06em" }}>{l as string}</div>
-              </div>
-            ))}
+              [displayTargets?.calories, savedTargets?.calories, "kcal", G.amber],
+              [displayTargets?.protein_g, savedTargets?.protein_g, "protein", G.green],
+              [displayTargets?.carbs_g, savedTargets?.carbs_g, "carbs", G.blue],
+              [displayTargets?.fat_g, savedTargets?.fat_g, "fat", G.pink],
+            ].map(([live, saved, label, color], i) => {
+              const diff = saved != null && live != null ? (live as number) - (saved as number) : 0;
+              const unit = label === "kcal" ? "" : "g";
+              return (
+                <div key={i} style={{ textAlign: "center" }}>
+                  <div style={{
+                    fontFamily: "'Syne', sans-serif", fontSize: 14, fontWeight: 800,
+                    color: color as string, transition: "all .3s ease",
+                  }}>
+                    {live != null ? `${live}${unit}` : "—"}
+                  </div>
+                  {diff !== 0 && (
+                    <div style={{
+                      fontSize: 9, fontWeight: 700, marginTop: 1,
+                      color: diff > 0 ? G.green : G.red,
+                      animation: "fadeUp .25s ease both",
+                    }}>
+                      {diff > 0 ? "+" : ""}{diff}{unit}
+                    </div>
+                  )}
+                  <div style={{ fontSize: 9, color: G.ts, marginTop: 2, textTransform: "uppercase", letterSpacing: ".06em" }}>
+                    {label as string}
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
 
