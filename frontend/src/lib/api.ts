@@ -85,3 +85,32 @@ export async function resetDailyLog() {
   })
   return handleResponse(res)
 }
+
+export async function generateWorkout(params: {
+  days_per_week: number;
+  location: string;
+  fitness_level: string;
+  injuries?: string;
+}) {
+  const res = await fetch(`${API}/api/v1/workout/generate`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(params)
+  })
+  return handleResponse(res)
+}
+
+export async function getWorkoutPlan() {
+  const res = await fetch(`${API}/api/v1/workout/plan`)
+  return handleResponse(res)
+}
+
+export async function updateProfile(updates: Record<string, unknown>) {
+  const res = await fetch(`${API}/api/v1/profile/update`, {
+    method: "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(updates)
+  })
+  return handleResponse(res)
+}
+

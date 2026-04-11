@@ -22,18 +22,20 @@ app.add_middleware(
 )
 
 # Import routes AFTER app is created to avoid circular imports
-from app.routes import health, fridge, food_log, food, user
+from app.routes import health, fridge, food_log, food, user, workout, recalibration
 
 app.include_router(health.router, tags=["System"])
 app.include_router(user.router, prefix="/api/v1", tags=["User"])
 app.include_router(food.router, prefix="/api/v1", tags=["Food"])
 app.include_router(food_log.router, prefix="/api/v1", tags=["Log"])
 app.include_router(fridge.router, prefix="/api/v1", tags=["Fridge"])
+app.include_router(workout.router, prefix="/api/v1", tags=["Workout"])
+app.include_router(recalibration.router, prefix="/api/v1", tags=["Re-calibration"])
 
 @app.on_event("startup")
 async def startup():
-    print("\n╔══════════════════════════════════╗")
-    print("║     PulseAI Backend v1.0         ║")
-    print("║  http://localhost:8000/docs      ║")
-    print("║  http://localhost:8000/health    ║")
-    print("╚══════════════════════════════════╝\n")
+    print("\n==================================")
+    print("     PulseAI Backend v1.0         ")
+    print("  http://localhost:8000/docs      ")
+    print("  http://localhost:8000/health    ")
+    print("==================================\n")

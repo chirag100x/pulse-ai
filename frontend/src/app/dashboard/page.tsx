@@ -197,6 +197,11 @@ export default function Dashboard() {
           <p style={{ fontSize: 11, color: G.ts, textTransform: "uppercase", letterSpacing: ".08em", marginBottom: 7 }}>Pre-workout Nutrition</p>
           <p style={{ fontSize: 13, lineHeight: 1.6 }}>{W?.pre_workout_tip}</p>
         </div>
+
+        <button onClick={() => router.push("/dashboard/ai-workout")} className="btn-g"
+          style={{ width: "100%", marginTop: 12, padding: 13, fontSize: 14, fontWeight: 700, display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}>
+          <span>🤖</span> AI Workout Planner
+        </button>
       </div>
     );
   };
@@ -213,6 +218,12 @@ export default function Dashboard() {
         <div className="fu" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "1.4rem" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 8 }}>{LOGO}<span style={{ fontFamily: "'Syne', sans-serif", fontSize: 16, fontWeight: 800 }}>PulseAI</span></div>
           <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+            <button onClick={() => router.push("/dashboard/settings")}
+              style={{ background: "none", border: "1px solid var(--border)", borderRadius: "50%", width: 30, height: 30, display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", color: G.ts, transition: "all .2s", flexShrink: 0 }}>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                <circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+              </svg>
+            </button>
             <div style={{ width: 30, height: 30, borderRadius: "50%", background: "rgba(184,255,87,.12)", border: "1px solid rgba(184,255,87,.25)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 14, fontWeight: 700, color: G.green }}>{(profile as any)?.name?.[0]?.toUpperCase()}</div>
             <span style={{ fontSize: 13, fontWeight: 500 }}>{((profile as any)?.name || "User").split(" ")[0]}</span>
           </div>
