@@ -114,3 +114,15 @@ export async function updateProfile(updates: Record<string, unknown>) {
   return handleResponse(res)
 }
 
+export async function getGamificationState() {
+  const res = await fetch(`${API}/api/v1/gamification/state`)
+  return handleResponse(res)
+}
+
+export async function dailyCheckin() {
+  const res = await fetch(`${API}/api/v1/gamification/checkin`, {
+    method: "POST"
+  })
+  return handleResponse(res)
+}
+
